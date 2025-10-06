@@ -1,0 +1,73 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #020111 0%, #000000 100%);
+}
+
+#sky {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ✨ Hạt sáng bay lên */
+.spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0.95;
+  filter: brightness(1.9) blur(1px);
+  animation: flyUp linear forwards;
+}
+
+@keyframes flyUp {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { opacity: 0.85; }
+  100% { transform: translateY(-80vh); opacity: 0.2; }
+}
+
+/* 🔥 Tia sáng đuôi */
+.trail {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0.9;
+  pointer-events: none;
+  filter: brightness(1.8) blur(1px);
+  animation: fadeTrail 0.7s linear forwards;
+}
+
+@keyframes fadeTrail {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(10px); opacity: 0; }
+}
+
+/* 💥 Hạt nổ với hiệu ứng chuyển màu */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 1;
+  filter: brightness(2) blur(0.5px);
+  animation: explode 2s ease-out forwards, colorShift 2s linear forwards;
+}
+
+/* Hiệu ứng bay ra xa */
+@keyframes explode {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  50% { opacity: 0.9; }
+  100% { transform: var(--move); opacity: 0; scale: 0.6; }
+}
+
+/* Hiệu ứng chuyển màu cầu vồng 🔥 */
+@keyframes colorShift {
+  0% { background: #fff6a6; box-shadow: 0 0 12px 3px #fff6a6; }
+  25% { background: #ff9933; box-shadow: 0 0 14px 4px #ff9933; }
+  50% { background: #ff3366; box-shadow: 0 0 14px 4px #ff3366; }
+  75% { background: #9933ff; box-shadow: 0 0 14px 4px #9933ff; }
+  100% { background: #66ccff; box-shadow: 0 0 8px 2px #66ccff; }
+}

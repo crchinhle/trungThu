@@ -1,0 +1,154 @@
+/* Tổng thể trang */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* 🌌 Nền trời đêm lung linh */
+body {
+  background: radial-gradient(circle at 50% 20%, #0a0a1a 0%, #000010 60%, #000 100%);
+  animation: skyFade 20s ease-in-out infinite alternate;
+}
+
+@keyframes skyFade {
+  0%   { background: radial-gradient(circle at 50% 20%, #0a0a1a 0%, #000010 60%, #000 100%); }
+  50%  { background: radial-gradient(circle at 50% 20%, #1a1a30 0%, #000020 60%, #000 100%); }
+  100% { background: radial-gradient(circle at 50% 20%, #0a0a1a 0%, #000010 60%, #000 100%); }
+}
+
+/* Container chính */
+.main-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding-top: 5vh;
+    position: relative;
+    z-index: 10;
+}
+
+/* Tiêu đề */
+h1 {
+    font-size: 4rem;
+    color: #FFD700;
+    text-shadow: 3px 3px 6px #000;
+    margin-bottom: 40px;
+}
+
+/* Khu vực chứa lồng đèn */
+.lantern-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 100px;
+    padding-top: 50px;
+}
+
+/* Bao bọc dây và lồng đèn */
+.lantern-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Dây cố định */
+.fixed-rope {
+    width: 2px;
+    height: 60px;
+    background-color: #8B4513;
+}
+
+/* Phần đung đưa */
+.swing-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: swing 4s ease-in-out infinite;
+    transform-origin: top center;
+}
+
+/* Dây treo */
+.lantern-rope {
+    width: 2px;
+    height: 120px;
+    background-color: #8B4513;
+}
+
+/* Lồng đèn */
+.lantern img {
+    width: 180px;
+    filter: drop-shadow(0 0 15px rgba(255, 223, 0, 0.7));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.lantern:hover img {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 25px rgba(255, 223, 0, 1));
+}
+
+/* Hiệu ứng đung đưa */
+@keyframes swing {
+    0% { transform: rotate(6deg); }
+    50% { transform: rotate(-6deg); }
+    100% { transform: rotate(6deg); }
+}
+
+/* 🔥 Pháo hoa toàn màn hình */
+#fireworks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+    overflow: visible;
+}
+
+/* Tia pháo hoa */
+.spark-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: spark-explode 1.5s ease-out forwards;
+}
+
+/* Nổ tỏa tròn */
+@keyframes spark-explode {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0.5);
+    }
+}
+
+/* Phát sáng trung tâm */
+.burst-glow {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,200,1), rgba(255,180,0,0.4), transparent 70%);
+    animation: glow-burst 1.2s ease-out forwards;
+    z-index: 9999;
+}
+
+@keyframes glow-burst {
+    0% { opacity: 1; transform: scale(0.5); filter: blur(0px); }
+    50% { opacity: 1; transform: scale(3); filter: blur(3px); }
+    100% { opacity: 0; transform: scale(5); filter: blur(6px); }
+}

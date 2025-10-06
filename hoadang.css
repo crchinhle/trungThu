@@ -1,0 +1,55 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    overflow: hidden;
+    color: #FFD700;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+/* 🌸 Hoa đăng rơi */
+.lantern {
+    position: absolute;
+    width: 100px;
+    opacity: 0.9;
+    animation: fallWithWind var(--fall-time, 10s) linear forwards;
+}
+
+/* 🌕 Rơi xuống có gió thổi ngang */
+@keyframes fallWithWind {
+    0% {
+        transform: translate(0, -150px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    25% {
+        transform: translate(var(--wind-x1, 10px), 25vh) rotate(2deg);
+    }
+    50% {
+        transform: translate(var(--wind-x2, -15px), 55vh) rotate(-2deg);
+    }
+    75% {
+        transform: translate(var(--wind-x3, 10px), 85vh) rotate(1deg);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate(var(--wind-x4, -10px), 110vh) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+/* 🕯️ Hoa đăng cố định (treo) */
+.fixed-lantern {
+    position: absolute;
+    opacity: 0.8;
+    animation: flicker 3s ease-in-out infinite;
+}
+
+/* ✨ Nhấp nháy nhẹ */
+@keyframes flicker {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}

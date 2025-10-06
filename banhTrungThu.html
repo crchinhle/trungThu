@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bánh trung thu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg1: #a3111b;
+      --bg2: #b61520;
+      --gold: #f6c54f;
+      --glow: #ffdc7b;
+    }
+
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "Baloo 2", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 50% -40px, rgba(255,255,255,0.12), transparent 70%) 0 0/120px 120px,
+        radial-gradient(circle at 50% -40px, rgba(255,255,255,0.12), transparent 70%) 60px 60px/120px 120px,
+        linear-gradient(180deg, var(--bg2), var(--bg1));
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    .stage {
+      position:relative;
+      min-height:100dvh;
+      padding:24px 16px 96px;
+      box-sizing:border-box;
+    }
+
+    .lion {
+      position:absolute;
+      bottom:0;
+      left:0;
+      width:260px;
+      opacity:.9;
+      transform:translate(-15%,10%);
+      pointer-events:none;
+    }
+    .lion img{width:100%;height:auto;object-fit:cover;}
+
+    .cakes {
+      display:flex;
+      justify-content:center;
+      gap:clamp(28px,6vw,64px);
+      padding-top:28px;
+      position:relative;
+    }
+
+    .cake {
+      position:relative;
+      width:clamp(88px,12vw,140px);
+      height:auto;
+      background:none;
+      border:none;
+      cursor:pointer;
+      transition:transform .25s ease;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));
+    }
+
+    .cake img {
+      width:100%;
+      border-radius:16px;
+      transition:transform .35s ease,filter .35s ease;
+    }
+
+    .cake:hover img,
+    .cake.active img {
+      transform:scale(1.05);
+      filter:drop-shadow(0 0 20px rgba(255,220,123,0.6));
+    }
+
+    .hint {
+      position:fixed;
+      left:50%;
+      bottom:24px;
+      transform:translateX(-50%);
+      background:rgba(35,0,0,.45);
+      border:2px solid rgba(255,215,130,.85);
+      color:#ffd47a;
+      padding:10px 16px;
+      border-radius:12px;
+      backdrop-filter:blur(2px);
+      font-weight:600;
+      box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,170,0,.15);
+    }
+
+    .orb {
+      position:absolute;
+      top:22px;
+      right:20px;
+      width:72px;
+      height:72px;
+      border-radius:50%;
+      background:radial-gradient(circle at 35% 35%, #ffe8a3, #ffc24b 55%, rgba(255,194,75,.25) 70%, transparent 72%);
+      filter:blur(0.3px);
+      opacity:.9;
+    }
+
+    /* Banner dọc, mỗi từ 1 hàng */
+    .mini-banner {
+      position:absolute;
+      top:110%;
+      left:50%;
+      transform:translateX(-50%) scale(0.9);
+      background:#ffd12f;
+      color:#581c00;
+      padding:10px 14px;
+      border-radius:16px;
+      border:3px solid #ffb700;
+      box-shadow:0 8px 14px rgba(0,0,0,.3);
+      font-weight:700;
+      font-size:18px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      line-height:1.2;
+      opacity:0;
+      animation: appear 0.6s ease forwards;
+      z-index:5;
+    }
+
+    @keyframes appear {
+      0% { opacity:0; transform:translateX(-50%) translateY(10px) scale(0.9); }
+      100% { opacity:1; transform:translateX(-50%) translateY(0) scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+    <div class="lion"><img src="./lan1.png" alt=""></div>
+    <div class="orb"></div>
+
+    <div class="cakes" id="cakes">
+      <button class="cake" aria-label="Bánh 1">
+        <img src="./img/banh1.png" alt="Bánh trung thu 1">
+      </button>
+
+      <button class="cake" aria-label="Bánh 2">
+        <img src="./img/banh2.png" alt="Bánh trung thu 2">
+      </button>
+
+      <button class="cake" aria-label="Bánh 3">
+        <img src="./img/banh3.png" alt="Bánh trung thu 3">
+      </button>
+    </div>
+
+    <div class="hint" id="hint">Nhấn vào 3 chiếc bánh bên trên</div>
+  </div>
+
+  <script>
+    (function(){
+      const cakes = Array.from(document.querySelectorAll('.cake'));
+      const hint = document.getElementById('hint');
+
+      const cakeWishes = [
+        "Chúc em trung thu vui vẻ",
+        "Trăng rằm tỏa sáng bình an",
+        "Chúc em hạnh phúc sum vầy"
+      ];
+
+      cakes.forEach((cake, index)=>{
+        cake.addEventListener('click', ()=>{
+          if (!cake.classList.contains('active')) {
+            cake.classList.add('active');
+
+            const banner = document.createElement('div');
+            banner.className = 'mini-banner';
+
+            // chia theo TỪ, mỗi từ là 1 hàng dọc
+            const words = cakeWishes[index].split(' ');
+            words.forEach(word=>{
+              const line = document.createElement('div');
+              line.textContent = word;
+              banner.appendChild(line);
+            });
+
+            cake.appendChild(banner);
+          }
+
+          // hiệu ứng nhấn
+          cake.animate([
+            { transform: 'translateY(0) scale(1)' },
+            { transform: 'translateY(-6px) scale(1.03)' },
+            { transform: 'translateY(0) scale(1)' }
+          ], { duration: 320, easing: 'ease-out' });
+
+          const selected = cakes.filter(c=>c.classList.contains('active')).length;
+          hint.textContent = selected === cakes.length
+            ? 'Đã chọn đủ 3 chiếc bánh! Chúc bạn Trung Thu vui vẻ 🎑'
+            : 'Nhấn vào 3 chiếc bánh bên trên';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
